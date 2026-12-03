@@ -9,10 +9,10 @@ Proyek mata kuliah Sistem Temu Kembali Informasi.
 - [x] Tahap 1 - Dataset: `src/prepare_dataset.py` -> `data/processed/disaster_clean.csv` (500 tweet)
 - [x] Tahap 2 - EDA: `src/eda.py` (grafik di `docs/eda.png`)
 - [x] Tahap 3 - Preprocessing: `src/preprocessing.py` (cleaning, case folding, tokenizing, stopword NLTK, Porter stemmer)
-- [] Tahap 4 - TF-IDF manual + inverted index: `src/tfidf.py`, `src/build_index.py`
-- [] Tahap 5 - Cosine similarity + ranking: `src/search_engine.py`, `src/cli.py`
-- [] Tahap 6 - Web Flask: `app/`
-- [] Tahap 7 - Evaluasi: `src/evaluation.py`, laporan di `docs/evaluasi.md`
+- [x] Tahap 4 - TF-IDF manual + inverted index: `src/tfidf.py`, `src/build_index.py`
+- [ ] Tahap 5 - Cosine similarity + ranking: `src/search_engine.py`, `src/cli.py`
+- [ ] Tahap 6 - Web Flask: `app/`
+- [ ] Tahap 7 - Evaluasi: `src/evaluation.py`, laporan di `docs/evaluasi.md`
 
 ## Struktur Direktori
 ```
@@ -26,7 +26,8 @@ stki-disaster-retrieval/
 │   ├── prepare_dataset.py   # membuat disaster_clean.csv dari data mentah
 │   ├── eda.py               # eksplorasi data
 │   ├── preprocessing.py     # pipeline teks
-│   ├── tfidf.py             # TF, IDF, vektor, inverted index, cosine
+│   ├── tfidf.py             # TF, IDF, vektor, inverted index
+│   ├── similarity.py        # vektor query dan cosine similarity
 │   ├── search_engine.py     # build/load indeks, ranking, snippet, filter
 │   ├── build_index.py       # skrip membangun indeks
 │   ├── cli.py               # pencarian lewat terminal
