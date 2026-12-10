@@ -10,8 +10,8 @@ Proyek mata kuliah Sistem Temu Kembali Informasi.
 - [x] Tahap 2 - EDA: `src/eda.py` (grafik di `docs/eda.png`)
 - [x] Tahap 3 - Preprocessing: `src/preprocessing.py` (cleaning, case folding, tokenizing, stopword NLTK, Porter stemmer)
 - [x] Tahap 4 - TF-IDF manual + inverted index + indeks dense (Sentence-BERT/FAISS): `src/tfidf.py`, `src/dense.py`, `src/build_index.py`
-- [ ] Tahap 5 - Cosine similarity + ranking (tfidf/semantic/hybrid): `src/similarity.py`, `src/search_engine.py`, `src/cli.py`
-- [ ] Tahap 6 - RAG & Extractive QA dengan sitasi: `src/rag_engine.py`, `tests/test_rag.py`
+- [x] Tahap 5 - Cosine similarity + ranking (tfidf/semantic/hybrid): `src/similarity.py`, `src/search_engine.py`, `src/cli.py`
+- [x] Tahap 6 - RAG & Extractive QA dengan sitasi: `src/rag_engine.py`, `tests/test_rag.py`
 - [ ] Tahap 7 - Integrasi web Flask: `app/`
 - [ ] Tahap 8 - Evaluasi: `src/evaluation.py`, laporan di `docs/evaluasi.md`
 
