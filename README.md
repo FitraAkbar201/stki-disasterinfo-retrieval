@@ -9,10 +9,11 @@ Proyek mata kuliah Sistem Temu Kembali Informasi.
 - [x] Tahap 1 - Dataset: `src/prepare_dataset.py` -> `data/processed/disaster_clean.csv` (500 tweet)
 - [x] Tahap 2 - EDA: `src/eda.py` (grafik di `docs/eda.png`)
 - [x] Tahap 3 - Preprocessing: `src/preprocessing.py` (cleaning, case folding, tokenizing, stopword NLTK, Porter stemmer)
-- [x] Tahap 4 - TF-IDF manual + inverted index: `src/tfidf.py`, `src/build_index.py`
-- [ ] Tahap 5 - Cosine similarity + ranking: `src/search_engine.py`, `src/cli.py`
-- [ ] Tahap 6 - Web Flask: `app/`
-- [ ] Tahap 7 - Evaluasi: `src/evaluation.py`, laporan di `docs/evaluasi.md`
+- [x] Tahap 4 - TF-IDF manual + inverted index + indeks dense (Sentence-BERT/FAISS): `src/tfidf.py`, `src/dense.py`, `src/build_index.py`
+- [ ] Tahap 5 - Cosine similarity + ranking (tfidf/semantic/hybrid): `src/similarity.py`, `src/search_engine.py`, `src/cli.py`
+- [ ] Tahap 6 - RAG & Extractive QA dengan sitasi: `src/rag_engine.py`, `tests/test_rag.py`
+- [ ] Tahap 7 - Integrasi web Flask: `app/`
+- [ ] Tahap 8 - Evaluasi: `src/evaluation.py`, laporan di `docs/evaluasi.md`
 
 ## Struktur Direktori
 ```
@@ -31,13 +32,14 @@ stki-disaster-retrieval/
 │   ├── search_engine.py     # build/load indeks, ranking, snippet, filter
 │   ├── build_index.py       # skrip membangun indeks
 │   ├── cli.py               # pencarian lewat terminal
+│   ├── rag_engine.py        # Tahap 6: RAG / Extractive QA + sitasi [D<doc_id>]
 │   └── evaluation.py        # Precision/Recall/MAP/MRR/nDCG
 ├── app/                     # aplikasi web Flask (app.py, templates/, static/)
 ├── notebooks/               # analisis & penjelasan langkah demi langkah (sudah dijalankan)
 │   ├── 01_eda.ipynb
 │   ├── 02_preprocessing_tfidf_cosine.ipynb
 │   └── 03_evaluasi.ipynb
-├── tests/                   # 37 uji otomatis (pytest)
+├── tests/                   # uji otomatis (pytest), termasuk test_rag.py
 ├── docs/                    # arsitektur.md, evaluasi.md, grafik & tangkapan layar
 ├── requirements.txt
 └── README.md
@@ -53,6 +55,7 @@ pip install -r requirements.txt
 python -m src.eda                # (opsional) ringkasan dataset
 python -m src.build_index        # bangun indeks
 python -m src.cli "earthquake nepal"   # cari lewat terminal
+python -m src.rag_engine "people killed in earthquake"   # jawaban ekstraktif + sitasi
 python -m app.app                # web di http://127.0.0.1:5000
 python -m src.evaluation         # evaluasi kualitas pencarian
 python -m pytest                 # uji otomatis
@@ -69,6 +72,7 @@ jupyter notebook notebooks/      # buka notebook analisis (opsional)
    halaman detail dengan dokumen terkait, serta endpoint JSON `/api/search?q=...`.
 
 Detail rumus dan alasan desain: `docs/arsitektur.md`.
+
 
 ## Hasil Evaluasi (28 query, kunci jawaban dari label `event`)
 | Metrik | TF-IDF | TF saja |

@@ -1,7 +1,12 @@
 pandas
+numpy
 matplotlib
 scikit-learn
 nltk
 flask
 pytest
 notebook
+sentence-transformers
+faiss-cpu
+# Tahap 6 - RAG: request HTTP ke LLM opsional (Ollama lokal / OpenAI), sama seperti rag_engine.py dosen
+requests
